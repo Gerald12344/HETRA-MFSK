@@ -5,6 +5,7 @@
 */
 #include <math.h>
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 
 #define SAMPLE_RATE 44100
@@ -69,3 +70,92 @@ int write_wave(short *buffer, int bufferLength, char *filename)
 }
 
 // Read a wave file from disk
+void read_wav_file(const char *filename, float **data, int *num_samples)
+{
+    FILE *file = fopen(filename, "rb");
+    if (!file)
+    {
+        fprintf(stderr, "Failed to open WAV file\n");
+        exit(1);
+    }
+
+    // Read and verify the WAV header
+    char riff[4], fmt[4], data_chunk[4];
+    fread(riff, 1, 4, file);
+
+    if (strncmp(riff, "RIFF", 4) != 0)
+    {
+        fprintf(stderr, "Not a valid WAV file: missing 'RIFF'\n");
+        fclose(file);
+        exit(1);
+    }
+
+    uint32_t file_size;
+    fread(&file_size, 4, 1, file);
+    fseek(file, 4, SEEK_CUR); // Skip past the file size field
+
+    fread(fmt, 1, 4, file);
+    if (strncmp(fmt, "fmt ", 4) != 0)
+    {
+        fprintf(stderr, "Not a valid WAV file: missing 'fmt '\n");
+        fclose(file);
+        exit(1);
+    }
+
+    uint32_t fmt_chunk_size;
+    fread(&fmt_chunk_size, 4, 1, file);
+
+    // Read format details
+    uint16_t audio_format, num_channels, bits_per_sample;
+    uint32_t sample_rate, byte_rate, block_align;
+    fread(&audio_format, 2, 1, file);
+    fread(&num_channels, 2, 1, file);
+    fread(&sample_rate, 4, 1, file);
+    fread(&byte_rate, 4, 1, file);
+    fread(&block_align, 2, 1, file);
+    fread(&bits_per_sample, 2, 1, file);
+
+    if (fmt_chunk_size > 16)
+    {
+        fseek(file, fmt_chunk_size - 16, SEEK_CUR); // Skip extra format data if present
+    }
+
+    fread(data_chunk, 1, 4, file);
+    if (strncmp(data_chunk, "data", 4) != 0)
+    {
+        fprintf(stderr, "Not a valid WAV file: missing 'data'\n");
+        fclose(file);
+        exit(1);
+    }
+
+    uint32_t data_size;
+    fread(&data_size, 4, 1, file);
+
+    if (audio_format != 1 || num_channels != 1 || bits_per_sample != 16)
+    {
+        fprintf(stderr, "Unsupported WAV format\n");
+        fclose(file);
+        exit(1);
+    }
+
+    *num_samples = data_size / sizeof(int16_t);
+    *data = (float *)malloc(*num_samples * sizeof(float));
+    if (!*data)
+    {
+        fprintf(stderr, "Memory allocation failed\n");
+        fclose(file);
+        exit(1);
+    }
+
+    // Read the audio data
+    int16_t *raw_data = (int16_t *)malloc(data_size);
+    fread(raw_data, data_size, 1, file);
+    fclose(file);
+
+    // Convert 16-bit PCM data to float
+    for (int i = 0; i < *num_samples; i++)
+    {
+        (*data)[i] = raw_data[i] / 32768.0f; // Convert to [-1.0, 1.0]
+    }
+    free(raw_data);
+}

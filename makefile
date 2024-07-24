@@ -19,7 +19,7 @@ DEPFLAGS = -MMD -MP
 # linker flags
 LDFLAGS = 
 # library flags
-LDLIBS = 
+LDLIBS = -L/usr/local/lib -lfftw3
 
 # build directories
 BIN = bin
