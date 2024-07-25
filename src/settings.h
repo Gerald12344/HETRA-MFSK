@@ -2,19 +2,22 @@
 
 // Audio Settings
 #define SAMPLE_RATE 44100
-#define BITS_PER_SAMPLE 8
+#define BITS_PER_SAMPLE 16
 #define NUM_CHANNELS 1
 
 // Tone settings
-#define TONE_DURATION 0.01
+#define TONE_DURATION 0.005
 #define AMPLITUDE 32767
-#define TONE_SIZE 128
+// #define TONE_SIZE 128
+
+#define TONE_SIZE 8
 
 // FFT Settings
 #define WINDOW_SIZE 470   // Size of the FFT window
 #define SAMPLE_RATE 44100 // Sample rate of the WAV file
-#define SNR 9.475         // Signal-to-Noise Ratio threshold for detecting tones
-#define PAD_SIZE 2048     // Size of zero padding
+#define SAMPLE_RATE_SMALL 6000
+#define SNR 9.475     // Signal-to-Noise Ratio threshold for detecting tones
+#define PAD_SIZE 2048 // Size of zero padding
 
 // Packet Settings
 #define FRAMES_PER_BUFFER 1024
@@ -24,6 +27,9 @@
 #define NUM_SECONDS 5
 #define NUM_SAMPLES (NUM_SECONDS * SAMPLE_RATE)
 
+int tonesFreqs[TONE_SIZE] = {
+    2000, 2500, 3000, 3500, 4000, 4500, 5000, 5500};
+/*
 // 64 tones spaced equally from 1000 to 13000 Hz
 int tonesFreqs[TONE_SIZE] = {
     200, 320, 440, 560, 680, 800, 920, 1040,
@@ -42,3 +48,5 @@ int tonesFreqs[TONE_SIZE] = {
     12680, 12800, 12920, 13040, 13160, 13280, 13400, 13520,
     13640, 13760, 13880, 14000, 14120, 14240, 14360, 14480,
     14600, 14720, 14840, 14960, 15080, 15200, 15320, 15440};
+
+    */

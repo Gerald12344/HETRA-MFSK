@@ -8,6 +8,7 @@
 #include "demodulator/FFT.h"
 #include "recorder/record.h"
 #include "demodulator/demod.h"
+#include "utils/compressor.h"
 
 int **randomList()
 {
@@ -94,12 +95,12 @@ void testModulation()
 
         // printed the first 5 of each
 
-        for (int j = 0; j < 64; j++)
+        for (int j = 0; j < 8; j++)
         {
             printf("%d ", tonesOut[j]);
         }
         printf("\n");
-        for (int j = 0; j < 64; j++)
+        for (int j = 0; j < 8; j++)
         {
             printf("%d ", ptr[i][j]);
         }
@@ -128,10 +129,8 @@ int main()
 
     testModulation();
     return 0;
-
-    demodFile("test2.wav");
-
-    return 0;
+    runcompress();
+    rundecompress();
 
     struct timeval tv;
     gettimeofday(&tv, NULL);

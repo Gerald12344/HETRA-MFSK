@@ -5,7 +5,8 @@ obj/main.o: src/main.c src/main.h src/settings.h src/modulator/tone.h \
   src/demodulator/../settings.h src/recorder/record.h \
   src/recorder/record.c /usr/local/include/portaudio.h \
   src/recorder/../settings.h src/demodulator/demod.h \
-  src/demodulator/demod.c src/demodulator/../utils/wave.h
+  src/demodulator/demod.c src/demodulator/../utils/wave.h \
+  src/utils/compressor.h src/utils/compressor.c
 
 src/main.h:
 
@@ -44,3 +45,7 @@ src/demodulator/demod.h:
 src/demodulator/demod.c:
 
 src/demodulator/../utils/wave.h:
+
+src/utils/compressor.h:
+
+src/utils/compressor.c:

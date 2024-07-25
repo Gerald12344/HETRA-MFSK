@@ -26,19 +26,20 @@ void writeWAVHeader(FILE *file, int numSamples)
 {
     WAVHeader header;
     strncpy(header.chunkId, "RIFF", 4);
-    header.chunkSize = 36 + numSamples * NUM_CHANNELS * 2;
+    header.chunkSize = 36 + numSamples * NUM_CHANNELS * 1; // 1 byte per sample for 8-bit audio
     strncpy(header.format, "WAVE", 4);
     strncpy(header.subchunk1Id, "fmt ", 4);
     header.subchunk1Size = 16;
     header.audioFormat = 1;
     header.numChannels = NUM_CHANNELS;
-    header.sampleRate = SAMPLE_RATE;
-    header.byteRate = SAMPLE_RATE * NUM_CHANNELS * 2;
-    header.blockAlign = NUM_CHANNELS * 2;
-    header.bitsPerSample = 16;
+    header.sampleRate = SAMPLE_RATE_SMALL;
+    header.byteRate = SAMPLE_RATE_SMALL * NUM_CHANNELS * 1; // 1 byte per sample for 8-bit audio
+    header.blockAlign = NUM_CHANNELS * 1;                   // 1 byte per sample for 8-bit audio
+    header.bitsPerSample = 8;
     strncpy(header.subchunk2Id, "data", 4);
-    header.subchunk2Size = numSamples * NUM_CHANNELS * 2;
+    header.subchunk2Size = numSamples * NUM_CHANNELS * 1; // 1 byte per sample for 8-bit audio
 
+    fseek(file, 0, SEEK_SET); // Go to the start of the file
     fwrite(&header, sizeof(WAVHeader), 1, file);
 }
 
@@ -46,7 +47,8 @@ static int recordCallback(const void *inputBuffer, void *outputBuffer, unsigned 
                           const PaStreamCallbackTimeInfo *timeInfo, PaStreamCallbackFlags statusFlags, void *userData)
 {
     FILE *file = (FILE *)userData;
-    fwrite(inputBuffer, sizeof(short), framesPerBuffer * NUM_CHANNELS, file);
+    const unsigned char *input = (const unsigned char *)inputBuffer;            // Cast inputBuffer to unsigned char for 8-bit audio
+    fwrite(input, sizeof(unsigned char), framesPerBuffer * NUM_CHANNELS, file); // Write 8-bit audio data
     return paContinue;
 }
 
@@ -63,7 +65,8 @@ int record_audio(const char *filename)
         return 1;
     }
 
-    writeWAVHeader(file, NUM_SAMPLES);
+    // Initial WAV header with placeholder for size fields
+    writeWAVHeader(file, 0);
 
     err = Pa_Initialize();
     if (err != paNoError)
@@ -72,7 +75,7 @@ int record_audio(const char *filename)
         return 1;
     }
 
-    err = Pa_OpenDefaultStream(&stream, NUM_CHANNELS, 0, paInt16, SAMPLE_RATE, FRAMES_PER_BUFFER, recordCallback, file);
+    err = Pa_OpenDefaultStream(&stream, NUM_CHANNELS, 0, paUInt8, SAMPLE_RATE_SMALL, FRAMES_PER_BUFFER, recordCallback, file);
     if (err != paNoError)
     {
         fprintf(stderr, "PortAudio error: %s\n", Pa_GetErrorText(err));
