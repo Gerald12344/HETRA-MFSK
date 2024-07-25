@@ -128,7 +128,7 @@ void read_wav_file(const char *filename, float **data, int *num_samples)
     uint32_t data_size;
     fread(&data_size, 4, 1, file);
 
-    if (audio_format != 1 || num_channels != 1 || bits_per_sample != 16)
+    if (audio_format != 1 || num_channels != 1)
     {
         fprintf(stderr, "Unsupported WAV format\n");
         fclose(file);
@@ -155,4 +155,20 @@ void read_wav_file(const char *filename, float **data, int *num_samples)
         (*data)[i] = raw_data[i] / 32768.0f; // Convert to [-1.0, 1.0]
     }
     free(raw_data);
+}
+void convert_8bit_to_float(float *data_8bit, float **data_float, size_t num_samples)
+{
+    *data_float = (float *)malloc(num_samples * sizeof(float));
+    if (*data_float == NULL)
+    {
+        // Handle memory allocation error
+        fprintf(stderr, "Memory allocation failed\n");
+        return;
+    }
+
+    for (size_t i = 0; i < num_samples; i++)
+    {
+        // Scale and convert 8-bit to float
+        (*data_float)[i] = (data_8bit[i] - 128) / 128.0f; // Assuming 8-bit data is centered around 128
+    }
 }

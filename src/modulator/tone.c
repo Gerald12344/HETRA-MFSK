@@ -2,8 +2,6 @@
 #include <stdio.h>
 #include "../settings.h"
 
-
-
 // tones will look like this [0,0,0,1,1,1,0,0,0,1... (64 bits)] 1 mean play tone at that frequency
 void generate_tones(short *buffer, int num_samples, int *tones)
 {

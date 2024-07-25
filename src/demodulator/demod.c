@@ -6,9 +6,12 @@
 int *demod(float *buffer, int num_samples, int toneCount)
 {
     int *demodulated = malloc(toneCount * sizeof(int) * TONE_SIZE);
+
+    // printf("Tone count: %d\n", toneCount);
     for (int i = 0; i < toneCount; i++)
     {
         double time = (i * TONE_DURATION);
+        // printf("Time: %f\n", time);
         int *tonesOut = get_frequencies_amplitude(buffer, num_samples, time, tonesFreqs, TONE_SIZE);
         for (int j = 0; j < TONE_SIZE; j++)
         {
@@ -26,17 +29,19 @@ int *demodFile(char *filename)
     // Read WAV file
     read_wav_file(filename, &data, &num_samples2);
 
-    int *demodulated = demod(data, num_samples2, num_samples2 / (TONE_DURATION / SAMPLE_RATE));
+    int toneCount = (num_samples2 / TONE_DURATION) / SAMPLE_RATE - 50;
 
+    int *demodulated = demod(data, num_samples2, toneCount);
+
+    int count = 0;
     // loop through demod
-    for (int i = 0; i < num_samples2 / (TONE_DURATION / SAMPLE_RATE); i++)
+    for (int i = 0; i < toneCount * TONE_SIZE; i++)
     {
-        for (int j = 0; j < TONE_SIZE; j++)
-        {
-            printf("%d ", demodulated[i * TONE_SIZE + j]);
-        }
-        printf("\n");
+        count++;
+        printf("%d", demodulated[i]);
     }
+    printf("\n");
+    printf("Count: %d\n", count);
 
     return demodulated;
 }

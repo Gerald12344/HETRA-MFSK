@@ -13,7 +13,7 @@ CFLAGS =
 # C++ flags
 CXXFLAGS = 
 # C/C++ flags
-CPPFLAGS = -Wall
+CPPFLAGS = -Wall 
 # dependency-generation flags
 DEPFLAGS = -MMD -MP
 # linker flags
