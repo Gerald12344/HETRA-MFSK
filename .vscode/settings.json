@@ -1,5 +1,7 @@
 {
   "files.associations": {
-    "tone.h": "c"
+    "tone.h": "c",
+    "portaudio.h": "c",
+    "wave.h": "c"
   }
 }

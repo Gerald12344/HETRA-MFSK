@@ -1,12 +1,51 @@
 #include "main.h"
+#include "settings.h"
+#include <sys/time.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "modulator/tone.h"
 #include "utils/wave.h"
 #include "demodulator/FFT.h"
+#include "recorder/record.h"
+#include "demodulator/demod.h"
 
-#define TONE_DURATION 0.01
-#define SAMPLE_RATE 44100
+int main()
+{
+
+    demodFile("test2.wav");
+
+    return 0;
+
+    struct timeval tv;
+    gettimeofday(&tv, NULL);
+
+    // Convert tv.tv_sec to a string
+    char sec_str[20]; // assuming time_t is no larger than 64 bits, 20 chars is more than enough
+    snprintf(sec_str, sizeof(sec_str), "%ld", tv.tv_sec);
+
+    // Allocate memory for chunkPath
+    char *chunkPath = malloc(strlen("./segments/incoming/") + strlen(sec_str) + strlen(".wav") + 1);
+    if (chunkPath == NULL)
+    {
+        perror("Failed to allocate memory");
+        return 1;
+    }
+
+    // Build the chunkPath string
+    strcpy(chunkPath, "./segments/incoming/");
+    strcat(chunkPath, sec_str);
+    strcat(chunkPath, ".wav");
+
+    // Output the results
+    printf("chunkPath: %s\n", chunkPath);
+    printf("chunkName: %s\n", sec_str);
+
+    // Free allocated memory
+
+    record_audio(chunkPath);
+    free(chunkPath);
+    return 0;
+}
 
 int **randomList()
 {
@@ -50,9 +89,8 @@ int **randomList()
     return randomList;
 }
 
-int main()
+void testModulation()
 {
-
     int num_samples = 1050 * TONE_DURATION * SAMPLE_RATE;
     short *buffer = (short *)malloc(num_samples * sizeof(short));
     printf("%d", num_samples);
@@ -97,7 +135,7 @@ int main()
         for (int j = 0; j < 64; j++)
         {
             printf("%d ", ptr[i][j]);
-        }
+        }*/
 
         for (int j = 0; j < TONE_SIZE; j++)
         {
@@ -107,7 +145,7 @@ int main()
                 errors++;
             }
             total++;
-        }*/
+        }
     }
 
     printf("\nErrors: %d\n", errors);
@@ -115,6 +153,4 @@ int main()
 
     // Clean up
     free(data);
-
-    return 0;
 }

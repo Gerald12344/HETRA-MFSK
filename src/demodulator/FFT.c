@@ -2,12 +2,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-#define WINDOW_SIZE 450   // Size of the FFT window
-#define SAMPLE_RATE 44100 // Sample rate of the WAV file
-#define TONE_SIZE 64      // Number of target frequencies
-#define SNR 1             // Signal-to-Noise Ratio threshold for detecting tones
-#define PAD_SIZE 2048     // Size of zero padding
+#include "../settings.h"
 
 // Apply a window function to the data
 void apply_window_function(double *data, int size)

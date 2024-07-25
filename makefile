@@ -19,7 +19,7 @@ DEPFLAGS = -MMD -MP
 # linker flags
 LDFLAGS = 
 # library flags
-LDLIBS = -L/usr/local/lib -lfftw3
+LDLIBS = -L/usr/local/lib -lfftw3  -L/usr/local/lib -lportaudio
 
 # build directories
 BIN = bin

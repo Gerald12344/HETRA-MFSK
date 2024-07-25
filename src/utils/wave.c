@@ -3,14 +3,11 @@
     Expose some methods for easily working with wave files
 
 */
+#include "../settings.h"
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-
-#define SAMPLE_RATE 44100
-#define BITS_PER_SAMPLE 16
-#define NUM_CHANNELS 1
 
 // Write a wave file to disk
 void write_wave_header(FILE *file, int sample_rate, int bits_per_sample, int num_channels, int num_samples)
