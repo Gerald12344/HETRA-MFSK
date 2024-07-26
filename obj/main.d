@@ -1,36 +1,14 @@
-obj/main.o: src/main.c src/main.h src/settings.h src/modulator/tone.h \
-  src/modulator/tone.c src/modulator/../settings.h src/utils/wave.h \
-  src/utils/wave.c src/utils/../settings.h src/demodulator/FFT.h \
-  src/demodulator/FFT.c /usr/local/include/fftw3.h \
-  src/demodulator/../settings.h src/recorder/record.h \
+obj/main.o: src/main.c src/main.h src/settings.h src/recorder/record.h \
   src/recorder/record.c /usr/local/include/portaudio.h \
-  src/recorder/../settings.h src/demodulator/demod.h \
-  src/demodulator/demod.c src/demodulator/../utils/wave.h \
-  src/utils/compressor.h src/utils/compressor.c
+  src/recorder/../settings.h src/vocoder/encode.h src/vocoder/encode.c \
+  /usr/local/include/codec2/codec2.h /usr/local/include/codec2/version.h \
+  src/vocoder/../utils/wave.h src/vocoder/../utils/wave.c \
+  src/vocoder/../utils/../settings.h src/vocoder/decode.h \
+  src/vocoder/decode.c
 
 src/main.h:
 
 src/settings.h:
-
-src/modulator/tone.h:
-
-src/modulator/tone.c:
-
-src/modulator/../settings.h:
-
-src/utils/wave.h:
-
-src/utils/wave.c:
-
-src/utils/../settings.h:
-
-src/demodulator/FFT.h:
-
-src/demodulator/FFT.c:
-
-/usr/local/include/fftw3.h:
-
-src/demodulator/../settings.h:
 
 src/recorder/record.h:
 
@@ -40,12 +18,20 @@ src/recorder/record.c:
 
 src/recorder/../settings.h:
 
-src/demodulator/demod.h:
+src/vocoder/encode.h:
 
-src/demodulator/demod.c:
+src/vocoder/encode.c:
 
-src/demodulator/../utils/wave.h:
+/usr/local/include/codec2/codec2.h:
 
-src/utils/compressor.h:
+/usr/local/include/codec2/version.h:
 
-src/utils/compressor.c:
+src/vocoder/../utils/wave.h:
+
+src/vocoder/../utils/wave.c:
+
+src/vocoder/../utils/../settings.h:
+
+src/vocoder/decode.h:
+
+src/vocoder/decode.c:

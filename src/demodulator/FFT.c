@@ -95,8 +95,7 @@ int *get_frequencies_amplitude(float *data, int num_samples, double time, int ta
     for (int i = 0; i < num_targets; i++)
     {
         double target_frequency = target_frequencies[i];
-        double amplitude = interpolate_frequency(out, bin_width, target_frequency, padded_size) * 10;
-        amplitude = amplitude * amplitude;
+        double amplitude = interpolate_frequency(out, bin_width, target_frequency, padded_size);
 
         if (amplitude > SNR)
         {
@@ -108,8 +107,8 @@ int *get_frequencies_amplitude(float *data, int num_samples, double time, int ta
         }
 
         // Print result
-        printf("Amplitude of frequency %f Hz at time %.2f seconds: %.4f\n",
-               target_frequency, time, amplitude);
+        /*printf("Amplitude of frequency %f Hz at time %.2f seconds: %.2f\n",
+               target_frequency, time, amplitude);*/
     }
 
     // Clean up

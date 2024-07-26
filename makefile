@@ -13,13 +13,13 @@ CFLAGS =
 # C++ flags
 CXXFLAGS = 
 # C/C++ flags
-CPPFLAGS = -Wall 
+CPPFLAGS = -Wall
 # dependency-generation flags
 DEPFLAGS = -MMD -MP
 # linker flags
-LDFLAGS = 
+LDFLAGS = -Wl,-rpath,/usr/local/lib
 # library flags
-LDLIBS = -L/usr/local/lib -lfftw3  -L/usr/local/lib -lportaudio
+LDLIBS = -L/usr/local/lib -lfftw3  -L/usr/local/lib -lportaudio -L/usr/local/lib -lcodec2
 
 # build directories
 BIN = bin
@@ -27,6 +27,7 @@ OBJ = obj
 SRC = src
 
 SOURCES := $(wildcard $(SRC)/*.c $(SRC)/*.cc $(SRC)/*.cpp $(SRC)/*.cxx)
+
 
 OBJECTS := \
 	$(patsubst $(SRC)/%.c, $(OBJ)/%.o, $(wildcard $(SRC)/*.c)) \

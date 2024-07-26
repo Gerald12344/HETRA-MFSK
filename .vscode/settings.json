@@ -3,6 +3,8 @@
     "tone.h": "c",
     "portaudio.h": "c",
     "wave.h": "c",
-    "math.h": "c"
+    "math.h": "c",
+    "encode.c": "cpp",
+    "settings.h": "c"
   }
 }
